@@ -1,6 +1,9 @@
 # Student Performance Predictor
 
 A machine learning web application that predicts a student's average academic score based on selected background, educational, and test-preparation details. Built using Python, Scikit-learn, and Streamlit.
+# Student Performance Predictor
+
+Live Demo:[Click here to try the Student Performance Predictor](https://studennt-performance-predictor.streamlit.app/)
 
 ## 1. Project Overview
 
