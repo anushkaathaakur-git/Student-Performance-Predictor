@@ -21,6 +21,22 @@ The project covers the complete machine learning workflow, including:
 - Model saving and loading
 - Building an interactive web application
 
+### Project Workflow
+
+```mermaid
+flowchart TD
+    A[("StudentsPerformance.csv<br/>1,000 records")] --> B["EDA and data checks"]
+    B --> C["Target: average of math,<br/>reading and writing scores"]
+    C --> D["80:20 train-test split"]
+    D --> E["One-Hot Encoding<br/>ColumnTransformer + Pipeline"]
+    E --> F["Compare models: Dummy, Linear Regression,<br/>Random Forest, Tuned Random Forest"]
+    F --> G["Select Linear Regression<br/>Test MAE 10.49, R² 0.162"]
+    G --> H["Retrain on all data and<br/>save as student_model.pkl"]
+    H --> J["predict.py"]
+    I["User inputs in Streamlit app"] --> J
+    J --> K["Predicted average score"]
+```
+
 ## 2. Motivation
 
 Academic performance can be influenced by several factors, including educational background, available resources, and preparation.
@@ -188,7 +204,7 @@ The displayed score range is based on the model's MAE and should be interpreted 
 ## 9. Project Structure
 
 ```text
-Student-Score-Predictor/
+Student-Performance-Predictor/
 │
 ├── .streamlit/
 │   └── config.toml
@@ -200,7 +216,9 @@ Student-Score-Predictor/
 │   └── student_model.pkl
 │
 ├── notebooks/
-│   ├── EDA.ipynb
+│   ├── univariateanalysis.ipynb
+│   ├── bivariateanalysis.ipynb
+│   ├── multivariateanalysis.ipynb
 │   ├── datapreprocessing.ipynb
 │   ├── modeltrainingeval.ipynb
 │   └── modelimprovement.ipynb
@@ -214,8 +232,6 @@ Student-Score-Predictor/
 ├── requirements.txt
 └── .gitignore
 ```
-
-*Note: This structure reflects the project organization. Adjust the notebook paths or filenames if your actual folders differ.*
 
 ## 10. Technologies Used
 
